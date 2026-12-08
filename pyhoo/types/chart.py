@@ -1,24 +1,24 @@
-from typing import List, Optional, TypedDict
+from typing import TypedDict
 
 
 class QuoteDict(TypedDict, total=False):
 
-    high: List[float]
-    volume: List[float]
-    open: List[float]
-    close: List[float]
-    low: List[float]
+    high: list[float]
+    volume: list[float]
+    open: list[float]
+    close: list[float]
+    low: list[float]
 
 
 class AdjCloseDict(TypedDict, total=False):
 
-    adjclose: List[float]
+    adjclose: list[float]
 
 
 class IndicatorsDict(TypedDict):
 
-    quote: List[QuoteDict]
-    adjclose: List[AdjCloseDict]
+    quote: list[QuoteDict]
+    adjclose: list[AdjCloseDict]
 
 
 class TradingPeriodDict(TypedDict):
@@ -51,16 +51,16 @@ class ChartMetaDictBase(TypedDict):
     chartPreviousClose: float
     priceHint: int
     dataGranularity: str
-    range: Optional[str]
-    scale: Optional[int]
-    previousClose: Optional[float]
+    range: str | None
+    scale: int | None
+    previousClose: float | None
 
 
 class ChartMetaDict(ChartMetaDictBase, total=False):
 
     currentTradingPeriod: CurrentTradingPeriodDict
-    validRanges: List[str]
-    tradingPeriods: List[List[TradingPeriodDict]]
+    validRanges: list[str]
+    tradingPeriods: list[list[TradingPeriodDict]]
 
 
 class ChartDataRecord(ChartMetaDictBase):

@@ -1,5 +1,6 @@
 import asyncio
-from typing import Any, Dict, Iterable, Type, Union, cast
+from collections.abc import Iterable
+from typing import Any, cast
 
 import pandas as pd
 
@@ -12,7 +13,7 @@ from pyhoo.types import ApiResponse, Endpoint, ErrorDescription
 
 def get(
     endpoint: Endpoint,
-    tickers: Union[str, Iterable[str]],
+    tickers: str | Iterable[str],
     max_concurrent_calls: int = 100,
     ignore_errors: bool = False,
     **params: Any,
@@ -43,9 +44,9 @@ def _is_iterable(obj: Any) -> bool:
 
 
 def _convert_to_dataframe(
-    responses: Iterable[Dict[str, ApiResponse]],
+    responses: Iterable[dict[str, ApiResponse]],
     response_field: str,
-    parser: Type[BaseParser],
+    parser: type[BaseParser],
     ignore_errors: bool,
 ) -> pd.DataFrame:
     records = []

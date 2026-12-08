@@ -1,4 +1,5 @@
-from typing import Iterable, TypedDict
+from collections.abc import Iterable
+from typing import TypedDict
 
 
 class OptionDict(TypedDict):

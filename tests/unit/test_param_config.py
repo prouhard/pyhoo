@@ -1,3 +1,5 @@
+from typing import Any
+
 import pytest
 
 from pyhoo.config import ParamConfig
@@ -12,7 +14,7 @@ def test_param_config_validate_raise_invalid_type() -> None:
     """ParamConfig type is `str`, passed value is `int`.
     It should raise an InvalidParameterTypeError.
     """
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -27,7 +29,7 @@ def test_param_config_validate_raise_invalid_value() -> None:
     """Param value is not in ParamConfig options.
     It should raise an InvalidParameterValueError.
     """
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -43,7 +45,7 @@ def test_param_config_validate_raise_invalid_prefix() -> None:
     """Param value is prefixed with a prefix not in ParamConfig prefixes.
     It should raise an InvalidParameterPrefixError.
     """
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -58,7 +60,7 @@ def test_param_config_validate_raise_invalid_prefix() -> None:
 
 def test_param_config_validate_ok_type() -> None:
     """It should not raise any error."""
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -70,7 +72,7 @@ def test_param_config_validate_ok_type() -> None:
 
 def test_param_config_validate_ok_type_options() -> None:
     """It should not raise any error."""
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -84,7 +86,7 @@ def test_param_config_validate_ok_type_options() -> None:
 
 def test_param_config_validate_ok_type_options_prefixes() -> None:
     """It should not raise any error."""
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -109,7 +111,7 @@ def test_param_config_unprefix() -> None:
         "prefix_1_long_string",
         "prefix_2_long_string",
     ]
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=str,
@@ -129,7 +131,7 @@ def test_param_config_unprefix() -> None:
 
 def test_param_config_format() -> None:
     """It should convert the values if there is a converter defined."""
-    param_config = ParamConfig(
+    param_config: ParamConfig[Any, Any] = ParamConfig(
         name="name",
         api_name="api_name",
         type=int,

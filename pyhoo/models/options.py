@@ -1,5 +1,5 @@
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable, Optional
 
 from pyhoo.models.abc import BaseModel, OptionalFieldsModel
 from pyhoo.types.options import OptionDict
@@ -106,17 +106,17 @@ class OptionQuote(OptionalFieldsModel):
 
 class Options(BaseModel):
 
-    expirationDate: Optional[int]
-    hasMiniOptions: Optional[bool]
+    expirationDate: int | None
+    hasMiniOptions: bool | None
     calls: Iterable[Option]
     puts: Iterable[Option]
 
     def __init__(
         self,
-        expirationDate: Optional[int] = None,
-        hasMiniOptions: Optional[bool] = None,
-        calls: Optional[Iterable[OptionDict]] = None,
-        puts: Optional[Iterable[OptionDict]] = None,
+        expirationDate: int | None = None,
+        hasMiniOptions: bool | None = None,
+        calls: Iterable[OptionDict] | None = None,
+        puts: Iterable[OptionDict] | None = None,
     ) -> None:
         self.expirationDate = expirationDate
         self.hasMiniOptions = hasMiniOptions

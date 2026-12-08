@@ -1,5 +1,6 @@
 import asyncio
-from typing import Any, Dict, Iterable, List, cast
+from collections.abc import Iterable
+from typing import Any, cast
 
 import aiohttp
 
@@ -12,7 +13,7 @@ class Requester:
     _path: str
     _tickers: Iterable[str]
     _max_concurrent_calls: int
-    _params: Dict[str, Any]
+    _params: dict[str, Any]
 
     def __init__(
         self,
@@ -26,7 +27,7 @@ class Requester:
         self._params = params
         self._max_concurrent_calls = max_concurrent_calls
 
-    async def request(self) -> List[Dict[str, ApiResponse]]:
+    async def request(self) -> list[dict[str, ApiResponse]]:
         """Asynchronously fire requests by ticker thanks to the `GetTickerDataTask`."""
         connector = aiohttp.TCPConnector(limit=self._max_concurrent_calls)
         async with aiohttp.ClientSession(connector=connector) as session:
@@ -40,7 +41,7 @@ class Requester:
                     ).run(session=session)
                 )
             responses = cast(
-                List[Dict[str, ApiResponse]],
+                list[dict[str, ApiResponse]],
                 await asyncio.gather(*tasks, return_exceptions=False),
             )
             return responses

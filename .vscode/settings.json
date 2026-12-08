@@ -5,7 +5,7 @@
         // Testing modules
         "test",
         // Site packages
-        ".venv/lib/python3.8/site-packages"
+        ".venv/lib/python3.11/site-packages"
     ],
     "python.terminal.activateEnvironment": false,
     "python.languageServer": "Pylance",
@@ -25,7 +25,7 @@
         "--settings-path=${workspaceFolder}/.isort.cfg"
     ],
     "editor.codeActionsOnSave": {
-        "source.organizeImports": true
+        "source.organizeImports": "explicit"
     }
 }
   

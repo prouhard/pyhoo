@@ -1,5 +1,5 @@
 from itertools import zip_longest
-from typing import List, cast
+from typing import cast
 
 from pyhoo.models.chart import ChartMeta, Indicators
 from pyhoo.models.iterables import Timestamp
@@ -13,12 +13,12 @@ class ChartParser(BaseParser):
     timestamp: Timestamp
     indicators: Indicators
 
-    def __init__(self, meta: ChartMetaDict, timestamp: List[int], indicators: IndicatorsDict) -> None:
+    def __init__(self, meta: ChartMetaDict, timestamp: list[int], indicators: IndicatorsDict) -> None:
         self.meta = ChartMeta(**meta)
         self.timestamp = Timestamp(timestamp)
         self.indicators = Indicators(indicators)
 
-    def to_records(self) -> List[ChartDataRecord]:
+    def to_records(self) -> list[ChartDataRecord]:
         return [
             cast(
                 ChartDataRecord,

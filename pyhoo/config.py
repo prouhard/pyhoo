@@ -1,16 +1,7 @@
 import datetime
+from collections.abc import Callable, Iterable
 from pathlib import Path
-from typing import (
-    Any,
-    Callable,
-    Dict,
-    Iterable,
-    Optional,
-    Type,
-    TypeVar,
-    Union,
-    cast,
-)
+from typing import Any, Generic, TypeVar, cast
 
 from pyhoo.errors import (
     InvalidParameterPrefixError,
@@ -28,17 +19,17 @@ _V = TypeVar("_V")
 FUNDAMENTALS_TYPE_OPTIONS_PATH = Path(__file__).parent / "data/fundamentals_type_options.txt"
 
 
-class ParamConfig:
+class ParamConfig(Generic[_T, _V]):
     def __init__(
         self,
         name: str,
         api_name: str,
-        type: Type[_T],
+        type: type[_T],
         required: bool = False,
-        converter: Optional[Callable[[_T], _V]] = None,
-        default: Optional[Any] = None,
-        options: Optional[Iterable[_T]] = None,
-        prefixes: Optional[Iterable[str]] = None,
+        converter: Callable[[_T], _V] | None = None,
+        default: Any | None = None,
+        options: Iterable[_T] | None = None,
+        prefixes: Iterable[str] | None = None,
     ) -> None:
         self.name = name
         self.api_name = api_name
@@ -59,12 +50,12 @@ class ParamConfig:
                 if unprefixed_value not in self.options:
                     raise InvalidParameterValueError(self.name, unprefixed_value, self.options)
 
-    def format(self, value: _T) -> Union[_T, _V]:
+    def format(self, value: _T) -> _T | _V:
         if self.converter:
             return self.converter(value)
         return value
 
-    def _unprefix(self, value: str) -> Optional[str]:
+    def _unprefix(self, value: str) -> str | None:
         """Remove the longest found prefix (in `self.prefixes`) from value.
         Currently used to check fundamentals types options.
         """
@@ -84,15 +75,15 @@ class Config:
         self,
         path: str,
         response_field: str,
-        parser: Type[BaseParser],
-        params_config: Iterable[ParamConfig],
+        parser: type[BaseParser],
+        params_config: Iterable[ParamConfig[Any, Any]],
     ) -> None:
         self.path = path
         self.response_field = response_field
         self.parser = parser
         self.params_config = {param.name: param for param in params_config}
 
-    def validate(self, params: Dict[str, Any]) -> None:
+    def validate(self, params: dict[str, Any]) -> None:
         for param, value in params.items():
             param_config = self.params_config.get(param)
             if param_config is None:
@@ -105,7 +96,7 @@ class Config:
                 else:
                     raise MissingParameterError(param)
 
-    def format(self, params: Dict[str, Any]) -> Dict[str, Any]:
+    def format(self, params: dict[str, Any]) -> dict[str, Any]:
         return {
             self.params_config[param].api_name: self.params_config[param].format(value)
             for param, value in params.items()

@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Literal, Optional, TypedDict
+from typing import Any, Literal, TypedDict
 
 
 class ErrorDescription(TypedDict):
@@ -7,8 +7,8 @@ class ErrorDescription(TypedDict):
 
 
 class ApiResponse(TypedDict):
-    result: Optional[List[Dict[str, List[Any]]]]
-    error: Optional[ErrorDescription]
+    result: list[dict[str, list[Any]]] | None
+    error: ErrorDescription | None
 
 
 Endpoint = Literal["chart", "fundamentals", "options"]
