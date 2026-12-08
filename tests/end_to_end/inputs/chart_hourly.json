@@ -6,6 +6,8 @@
           "currency": "USD",
           "symbol": "NVDA",
           "exchangeName": "NMS",
+          "fullExchangeName": "NasdaqGS",
+          "hasPrePostMarketData": true,
           "instrumentType": "EQUITY",
           "firstTradeDate": 917015400,
           "regularMarketTime": 1604610002,

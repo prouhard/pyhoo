@@ -7,6 +7,11 @@ import aiohttp
 from pyhoo.getter import GetTickerDataTask
 from pyhoo.types import ApiResponse
 
+_DEFAULT_HEADERS = {
+    "Accept": "application/json, text/plain, */*",
+    "User-Agent": "Mozilla/5.0",
+}
+
 
 class Requester:
 
@@ -30,7 +35,10 @@ class Requester:
     async def request(self) -> list[dict[str, ApiResponse]]:
         """Asynchronously fire requests by ticker thanks to the `GetTickerDataTask`."""
         connector = aiohttp.TCPConnector(limit=self._max_concurrent_calls)
-        async with aiohttp.ClientSession(connector=connector) as session:
+        async with aiohttp.ClientSession(
+            connector=connector,
+            headers=_DEFAULT_HEADERS,
+        ) as session:
             tasks = []
             for ticker in self._tickers:
                 tasks.append(

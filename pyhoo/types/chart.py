@@ -59,6 +59,7 @@ class ChartMetaDictBase(TypedDict):
 class ChartMetaDict(ChartMetaDictBase, total=False):
 
     currentTradingPeriod: CurrentTradingPeriodDict
+    fullExchangeName: str
     validRanges: list[str]
     tradingPeriods: list[list[TradingPeriodDict]]
 

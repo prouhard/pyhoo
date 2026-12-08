@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import enum
 from dataclasses import dataclass, field
+from typing import Any
 
 from pyhoo.models.abc import BaseModel, OptionalFieldsModel
 from pyhoo.types.chart import (
@@ -80,7 +81,11 @@ class CurrentTradingPeriod(BaseModel):
         self.regular = TradingPeriod(**regular)
         self.post = TradingPeriod(**post)
         if tradingPeriods is not None:
-            self.tradingPeriods = [TradingPeriod(**period) for periods in tradingPeriods for period in periods]
+            self.tradingPeriods = [
+                TradingPeriod(**period)
+                for periods in tradingPeriods
+                for period in periods
+            ]
 
 
 class Range(enum.Enum):
@@ -104,6 +109,7 @@ class ChartMeta(BaseModel):
     currency: str
     symbol: str
     exchangeName: str
+    fullExchangeName: str | None
     instrumentType: str
     firstTradeDate: int
     regularMarketTime: int
@@ -142,10 +148,13 @@ class ChartMeta(BaseModel):
         previousClose: float | None = None,
         scale: int | None = None,
         tradingPeriods: list[list[TradingPeriodDict]] | None = None,
+        fullExchangeName: str | None = None,
+        **_: Any,
     ) -> None:
         self.currency = currency
         self.symbol = symbol
         self.exchangeName = exchangeName
+        self.fullExchangeName = fullExchangeName
         self.instrumentType = instrumentType
         self.firstTradeDate = firstTradeDate
         self.regularMarketTime = regularMarketTime

@@ -6,6 +6,7 @@ import pytest
 from pyhoo.getter import GetTickerDataTask
 from pyhoo.models.chart import Interval
 from pyhoo.requester import Requester
+from tests.mock.session import MockSession
 
 with open("tests/unit/responses/chart.json", "r") as file:
     mock_chart = json.load(file)
@@ -15,6 +16,23 @@ with open("tests/unit/responses/fundamentals.json", "r") as file:
 
 with open("tests/unit/responses/options.json", "r") as file:
     mock_options = json.load(file)
+
+
+@pytest.mark.asyncio
+async def test_requester_sets_http_headers() -> None:
+    with (
+        patch("pyhoo.requester.aiohttp.ClientSession") as client_session_mock,
+        patch("pyhoo.requester.aiohttp.TCPConnector"),
+    ):
+        client_session_mock.return_value = MockSession()
+
+        await Requester(path="v8/finance/chart", tickers=[]).request()
+
+    client_session_mock.assert_called_once()
+    assert client_session_mock.call_args.kwargs["headers"] == {
+        "Accept": "application/json, text/plain, */*",
+        "User-Agent": "Mozilla/5.0",
+    }
 
 
 @pytest.mark.asyncio
