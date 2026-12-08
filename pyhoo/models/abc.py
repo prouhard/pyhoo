@@ -1,6 +1,6 @@
 import abc
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 
 class BaseModel(metaclass=abc.ABCMeta):
@@ -24,7 +24,7 @@ class OptionalFieldsModel(BaseModel):
 
     def __init_subclass__(cls, *args: Any, **kwargs: Any) -> None:
         for field, value in cls.__annotations__.items():
-            cls.__annotations__[field] = Optional[value]
+            cls.__annotations__[field] = f"{value} | None" if isinstance(value, str) else value | None
             if not hasattr(cls, field):
                 setattr(cls, field, None)
         super().__init_subclass__(*args, **kwargs)  # type: ignore

@@ -1,4 +1,4 @@
-from typing import Dict, Iterable, List, Optional
+from collections.abc import Iterable
 
 from pyhoo.models.fundamentals import FundamentalsMeta, FundamentalsRow
 from pyhoo.models.iterables import Timestamp
@@ -14,14 +14,14 @@ class FundamentalsParser(BaseParser):
     def __init__(
         self,
         meta: FundamentalsMetaDict,
-        timestamp: Optional[List[int]] = None,
+        timestamp: list[int] | None = None,
         **data: Iterable[FundamentalsRowDict],
     ) -> None:
         self.meta = FundamentalsMeta(**meta)
         self.timestamp = Timestamp(timestamp or [])
         self._parse_data(data)
 
-    def _parse_data(self, data: Dict[str, Iterable[FundamentalsRowDict]]) -> None:
+    def _parse_data(self, data: dict[str, Iterable[FundamentalsRowDict]]) -> None:
         fundamentals_name = self.meta.type
         fundamentals_data = next(iter(data.values())) if data else []
         setattr(
@@ -30,7 +30,7 @@ class FundamentalsParser(BaseParser):
             [FundamentalsRow(**row) for row in fundamentals_data],
         )
 
-    def to_records(self) -> List[FundamentalsDataRowDict]:
+    def to_records(self) -> list[FundamentalsDataRowDict]:
         return [
             {
                 "type": self.meta.type,

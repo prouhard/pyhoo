@@ -1,16 +1,15 @@
 language: python
 python:
-  - "3.8.5"
+  - "3.11"
+  - "3.14"
 cache: pip
 install:
   - pip install poetry
   - poetry --version
-  - poetry config virtualenvs.path --unset
-  - poetry config virtualenvs.in-project true
-  - poetry install -vv
+  - poetry install --with dev -vv
 script:
-  - python -m pytest -vv --cov-report term --cov=pyhoo/ --cov-fail-under=90
-  - python -m flake8 pyhoo/ tests/
-  - python -m mypy pyhoo/ tests/
+  - poetry run pytest -vv --cov-report term --cov=pyhoo/ --cov-fail-under=90
+  - poetry run flake8 pyhoo/ tests/
+  - poetry run mypy pyhoo/ tests/
 after_success:
-  - codecov
+  - poetry run codecov

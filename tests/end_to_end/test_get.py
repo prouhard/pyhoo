@@ -1,12 +1,10 @@
 # TODO: Mutualize tests into a generic e2e test function with variable input / output
 
 import json
-from typing import cast
 from unittest.mock import MagicMock, patch
 
 import numpy as np
 import pandas as pd
-from aiohttp import ClientSession
 
 from pyhoo import get
 from pyhoo.config import fundamentals_type_options, str_date_to_timestamp
@@ -14,7 +12,7 @@ from tests.mock.session import MockSession
 
 
 def _harmonize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
-    return df.sort_values(by=df.columns.tolist()).reset_index(drop=True).fillna(value=np.nan).round(2)
+    return df.sort_values(by=df.columns.tolist()).reset_index(drop=True).fillna(value=np.nan).infer_objects().round(2)
 
 
 @patch("pyhoo.requester.aiohttp.ClientSession")
@@ -36,7 +34,7 @@ def test_get_chart(client_session_mock: MagicMock) -> None:
 
     snapshot = pd.read_csv("tests/end_to_end/outputs/chart_hourly.csv")
 
-    session = cast(ClientSession, MockSession())
+    session = MockSession()
     client_session_mock.return_value = session
 
     session.add(url, params, "GET", mock_chart)
@@ -71,7 +69,7 @@ def test_get_fundamentals(client_session_mock: MagicMock) -> None:
 
     snapshot = pd.read_csv("tests/end_to_end/outputs/fundamentals_annual.csv")
 
-    session = cast(ClientSession, MockSession())
+    session = MockSession()
     client_session_mock.return_value = session
 
     session.add(url, params, "GET", mock_chart)
@@ -97,7 +95,7 @@ def test_get_options(client_session_mock: MagicMock) -> None:
 
     snapshot = pd.read_csv("tests/end_to_end/outputs/options_strike_max.csv")
 
-    session = cast(ClientSession, MockSession())
+    session = MockSession()
     client_session_mock.return_value = session
 
     session.add(url, params, "GET", mock_options)

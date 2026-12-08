@@ -1,5 +1,6 @@
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Optional, Sequence, TypeVar
+from typing import TypeVar
 
 from pyhoo.models.abc import BaseModel, OptionalFieldsModel
 from pyhoo.types.fundamentals import ReportedValueDict
@@ -18,7 +19,7 @@ class FundamentalsRow(BaseModel):
     asOfDate: str
     periodType: str
     reportedValue: ReportedValue
-    currencyCode: Optional[str]
+    currencyCode: str | None
 
     def __init__(
         self,
@@ -26,7 +27,7 @@ class FundamentalsRow(BaseModel):
         asOfDate: str,
         periodType: str,
         reportedValue: ReportedValueDict,
-        currencyCode: Optional[str] = None,
+        currencyCode: str | None = None,
     ) -> None:
         self.dataId = dataId
         self.asOfDate = asOfDate

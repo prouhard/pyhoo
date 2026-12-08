@@ -1,5 +1,5 @@
 import abc
-from typing import Any, List
+from typing import Any
 
 
 class BaseParser(metaclass=abc.ABCMeta):
@@ -8,7 +8,7 @@ class BaseParser(metaclass=abc.ABCMeta):
         pass
 
     @abc.abstractmethod
-    def to_records(self) -> List[Any]:
+    def to_records(self) -> list[Any]:
         pass
 
     def __repr__(self) -> str:

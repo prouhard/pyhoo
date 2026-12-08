@@ -1,4 +1,4 @@
-from typing import Any, Dict, cast
+from typing import Any, cast
 
 import aiohttp
 
@@ -9,7 +9,7 @@ class GetTickerDataTask:
 
     _path: str
     _ticker: str
-    _params: Dict[str, Any]
+    _params: dict[str, Any]
 
     _BASE_URL = "https://query2.finance.yahoo.com"
 
@@ -23,9 +23,9 @@ class GetTickerDataTask:
         self._ticker = ticker
         self._params = params
 
-    async def run(self, session: aiohttp.ClientSession) -> Dict[str, ApiResponse]:
+    async def run(self, session: aiohttp.ClientSession) -> dict[str, ApiResponse]:
         response = await session.request("GET", url=self._url)
-        data = cast(Dict[str, ApiResponse], await response.json())
+        data = cast(dict[str, ApiResponse], await response.json())
         return data
 
     @property

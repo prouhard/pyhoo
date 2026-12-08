@@ -18,7 +18,7 @@ _Yet another unofficial Yahoo Finance API library but with concurrent requests._
 
 ## Installation
 
-**Pyhoo requires Python >= 3.8**
+**Pyhoo requires Python >= 3.11**. Continuous integration tests Python 3.11 and 3.14.
 
 ```bash
 pip install pyhoo

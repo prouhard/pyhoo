@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import enum
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 from pyhoo.models.abc import BaseModel, OptionalFieldsModel
 from pyhoo.types.chart import (
@@ -31,17 +30,17 @@ class Interval(enum.Enum):
 @dataclass(frozen=True)
 class Quote(OptionalFieldsModel):
 
-    high: List[float]
-    volume: List[float]
-    open: List[float]
-    close: List[float]
-    low: List[float]
+    high: list[float]
+    volume: list[float]
+    open: list[float]
+    close: list[float]
+    low: list[float]
 
 
 @dataclass(frozen=True)
 class AdjClose(BaseModel):
 
-    adjclose: List[float] = field(default_factory=list)
+    adjclose: list[float] = field(default_factory=list)
 
 
 class Indicators(BaseModel):
@@ -68,14 +67,14 @@ class CurrentTradingPeriod(BaseModel):
     pre: TradingPeriod
     regular: TradingPeriod
     post: TradingPeriod
-    tradingPeriods: Optional[List[TradingPeriod]]
+    tradingPeriods: list[TradingPeriod] | None
 
     def __init__(
         self,
         pre: TradingPeriodDict,
         regular: TradingPeriodDict,
         post: TradingPeriodDict,
-        tradingPeriods: Optional[List[List[TradingPeriodDict]]] = None,
+        tradingPeriods: list[list[TradingPeriodDict]] | None = None,
     ) -> None:
         self.pre = TradingPeriod(**pre)
         self.regular = TradingPeriod(**regular)
@@ -117,10 +116,10 @@ class ChartMeta(BaseModel):
     currentTradingPeriod: CurrentTradingPeriod
     dataGranularity: Interval
     range: Range
-    validRanges: List[Range]
-    previousClose: Optional[float]
-    scale: Optional[int]
-    tradingPeriods: Optional[List[TradingPeriod]]
+    validRanges: list[Range]
+    previousClose: float | None
+    scale: int | None
+    tradingPeriods: list[TradingPeriod] | None
 
     def __init__(
         self,
@@ -138,11 +137,11 @@ class ChartMeta(BaseModel):
         priceHint: int,
         currentTradingPeriod: CurrentTradingPeriodDict,
         dataGranularity: str,
-        range: Optional[str],
-        validRanges: List[str],
-        previousClose: Optional[float] = None,
-        scale: Optional[int] = None,
-        tradingPeriods: Optional[List[List[TradingPeriodDict]]] = None,
+        range: str | None,
+        validRanges: list[str],
+        previousClose: float | None = None,
+        scale: int | None = None,
+        tradingPeriods: list[list[TradingPeriodDict]] | None = None,
     ) -> None:
         self.currency = currency
         self.symbol = symbol

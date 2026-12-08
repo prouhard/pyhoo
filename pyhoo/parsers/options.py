@@ -1,5 +1,6 @@
+from collections.abc import Sequence
 from dataclasses import asdict
-from typing import List, Sequence, cast
+from typing import cast
 
 from pyhoo.models.iterables import Strikes, Timestamp
 from pyhoo.models.options import OptionQuote, Options
@@ -19,11 +20,11 @@ class OptionsParser(BaseParser):
     def __init__(
         self,
         underlyingSymbol: str,
-        expirationDates: List[int],
-        strikes: List[float],
+        expirationDates: list[int],
+        strikes: list[float],
         hasMiniOptions: bool,
         quote: OptionQuoteDict,
-        options: Sequence[OptionsDict] = None,
+        options: Sequence[OptionsDict] | None = None,
     ) -> None:
         self.underlyingSymbol = underlyingSymbol
         self.expirationDates = Timestamp(expirationDates)
@@ -32,7 +33,7 @@ class OptionsParser(BaseParser):
         self.quote = OptionQuote(**quote)
         self.options = Options(**options[0]) if options else Options()
 
-    def to_records(self) -> List[OptionsDataRecord]:
+    def to_records(self) -> list[OptionsDataRecord]:
         return [
             cast(
                 OptionsDataRecord,
