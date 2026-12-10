@@ -1,5 +1,6 @@
 # TODO: Mutualize tests into a generic e2e test function with variable input / output
 
+import datetime
 import json
 from unittest.mock import MagicMock, patch
 
@@ -7,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from pyhoo import get
-from pyhoo.config import fundamentals_type_options, str_date_to_timestamp
+from pyhoo.config import datetime_to_timestamp, fundamentals_type_options
 from tests.mock.session import MockSession
 
 
@@ -18,13 +19,13 @@ def _harmonize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
 @patch("pyhoo.requester.aiohttp.ClientSession")
 def test_get_chart(client_session_mock: MagicMock) -> None:
 
-    start = "2020-10-01"
-    end = "2020-10-02"
+    start = datetime.datetime(2020, 10, 1)
+    end = datetime.datetime(2020, 10, 2)
 
     url = "https://query2.finance.yahoo.com/v8/finance/chart/NVDA"
     params = {
-        "period1": str_date_to_timestamp(start),
-        "period2": str_date_to_timestamp(end),
+        "period1": datetime_to_timestamp(start),
+        "period2": datetime_to_timestamp(end),
         "interval": "1h",
         "range": "1d",
     }
@@ -52,15 +53,45 @@ def test_get_chart(client_session_mock: MagicMock) -> None:
 
 
 @patch("pyhoo.requester.aiohttp.ClientSession")
+def test_get_chart_without_timestamp_returns_empty_dataframe(client_session_mock: MagicMock) -> None:
+    start = datetime.datetime(2020, 10, 1)
+    end = datetime.datetime(2020, 10, 2)
+    url = "https://query2.finance.yahoo.com/v8/finance/chart/NVDA"
+    params = {
+        "period1": datetime_to_timestamp(start),
+        "period2": datetime_to_timestamp(end),
+        "interval": "1h",
+    }
+
+    with open("tests/unit/responses/chart.json", "r") as file:
+        mock_chart = json.load(file)
+    mock_chart["chart"]["result"][0].pop("timestamp")
+
+    session = MockSession()
+    client_session_mock.return_value = session
+    session.add(url, params, "GET", mock_chart)
+
+    chart_data = get(
+        endpoint="chart",
+        tickers="NVDA",
+        start=start,
+        end=end,
+        granularity="1h",
+    )
+
+    assert chart_data.empty
+
+
+@patch("pyhoo.requester.aiohttp.ClientSession")
 def test_get_fundamentals(client_session_mock: MagicMock) -> None:
 
-    start = "2020-01-01"
-    end = "2020-12-31"
+    start = datetime.datetime(2020, 1, 1)
+    end = datetime.datetime(2020, 12, 31)
 
     url = "https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/AAPL"
     params = {
-        "period1": str_date_to_timestamp(start),
-        "period2": str_date_to_timestamp(end),
+        "period1": datetime_to_timestamp(start),
+        "period2": datetime_to_timestamp(end),
         "type": ",".join(f"annual{option}" for option in fundamentals_type_options),
     }
 

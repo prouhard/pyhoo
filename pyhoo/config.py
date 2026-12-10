@@ -103,8 +103,8 @@ class Config:
         }
 
 
-def str_date_to_timestamp(str_date: str) -> int:
-    return int(datetime.datetime.timestamp(datetime.datetime.strptime(str_date, "%Y-%m-%d")))
+def datetime_to_timestamp(value: datetime.datetime) -> int:
+    return int(value.timestamp())
 
 
 with open(FUNDAMENTALS_TYPE_OPTIONS_PATH, "r") as file:
@@ -120,16 +120,16 @@ endpoints_config = {
             ParamConfig(
                 name="start",
                 api_name="period1",
-                type=str,
+                type=datetime.datetime,
                 required=True,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="end",
                 api_name="period2",
-                type=str,
+                type=datetime.datetime,
                 required=True,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="granularity",
@@ -156,16 +156,16 @@ endpoints_config = {
             ParamConfig(
                 name="start",
                 api_name="period1",
-                type=str,
+                type=datetime.datetime,
                 required=False,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="end",
                 api_name="period2",
-                type=str,
+                type=datetime.datetime,
                 required=False,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="type",
@@ -187,16 +187,16 @@ endpoints_config = {
             ParamConfig(
                 name="start",
                 api_name="date",
-                type=str,
+                type=datetime.datetime,
                 required=False,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="end",
                 api_name="endDate",
-                type=str,
+                type=datetime.datetime,
                 required=False,
-                converter=str_date_to_timestamp,
+                converter=datetime_to_timestamp,
             ),
             ParamConfig(
                 name="strikeMin",

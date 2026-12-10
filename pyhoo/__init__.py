@@ -14,7 +14,7 @@ from pyhoo.types import ApiResponse, Endpoint, ErrorDescription
 def get(
     endpoint: Endpoint,
     tickers: str | Iterable[str],
-    max_concurrent_calls: int = 100,
+    max_concurrent_calls: int = 1,
     ignore_errors: bool = False,
     **params: Any,
 ) -> pd.DataFrame:
@@ -59,5 +59,7 @@ def _convert_to_dataframe(
             raise ApiError(error["code"], error["description"])
         result = response_data["result"]
         if result is not None:
-            records += [record for data in result for record in parser(**data).to_records()]
+            records += [
+                record for data in result for record in parser(**data).to_records()
+            ]
     return pd.DataFrame(records)

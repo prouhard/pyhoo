@@ -31,11 +31,12 @@ pip install pyhoo
 Pyhoo is **simple**:
 
 ```python
+import datetime
 import pyhoo
 
 tickers = ['FB', 'AAPL', 'AMZN', 'GOOGL']
-start = '2020-02-01'
-end = '2020-11-02'
+start = datetime.datetime(2020, 2, 1)
+end = datetime.datetime(2020, 11, 2)
 
 stock_prices = pyhoo.get('chart', tickers, start=start, end=end, granularity="1d")
 financial_reports = pyhoo.get('fundamentals', tickers, start=start, end=end)
@@ -67,22 +68,24 @@ Currently, it supports three endpoints:
 
 For each endpoint, you must specify a ticker or a list of tickers. Every ticker displayed in Yahoo Finance is valid.
 
+Date parameters for all endpoints must be `datetime.datetime` objects. Naive datetimes use the machine's local timezone; timezone-aware datetimes retain their timezone when converted to Unix timestamps.
+
 The available parameters for the `chart` enpoint are :
 
-- `start` [str] (required): date ('%Y-%m-%d') from which to get the stock prices
-- `end` [str] (required): maximum date ('%Y-%m-%d') for the stock prices
+- `start` [datetime.datetime] (required): date and time from which to get the stock prices
+- `end` [datetime.datetime] (required): exclusive end date and time for the stock prices
 - `granularity` [str] (optional, defaults to `'1d`'): data granularity, must be one of `['1m', '2m', '5m', '15m', '30m', '1h', '1d', '5d', '1w', '1mo', '3mo']` (ex: `'1m'` gives minute by minute data)
 
 The available parameters for the `fundamentals` enpoint are :
 
-- `start` [str] (required): date ('%Y-%m-%d') from which to get the reports
-- `end` [str] (required): maximum date ('%Y-%m-%d') for the reports
+- `start` [datetime.datetime] (required): date and time from which to get the reports
+- `end` [datetime.datetime] (required): end date and time for the reports
 - `type` [list[str]] (defaults to all types): name of the financial report to get, see the [list of available reports](pyhoo/data/fundamentals_type_options.txt) for the full list. Each name must be prefixed with the specific frequency (`annual`, `monthly`, `quarterly`). Ex: to get annual diluted EPS and querterly gros profit -> [`annualDilutedEPS`, `quarterlyGrossProfit`].
 
 The available parameters for the `options` enpoint are :
 
-- `start` [str] (optional): date ('%Y-%m-%d') of the option emission
-- `end` [str] (optional): date ('%Y-%m-%d') of the option expiration
+- `start` [datetime.datetime] (optional): date and time of the option emission
+- `end` [datetime.datetime] (optional): date and time of the option expiration
 - `strikeMax` [float] (optional): filter options with strike price above `strikeMax`
 - `strikeMin` [float] (optional): filter options with strike price below `strikeMin`
 

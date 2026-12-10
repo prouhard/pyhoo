@@ -1,8 +1,9 @@
+import datetime
 from typing import Any
 
 import pytest
 
-from pyhoo.config import ParamConfig
+from pyhoo.config import ParamConfig, endpoints_config
 from pyhoo.errors import (
     InvalidParameterPrefixError,
     InvalidParameterTypeError,
@@ -143,3 +144,14 @@ def test_param_config_format() -> None:
 
     param_config.converter = None
     assert param_config.format(1) == 1
+
+
+def test_chart_date_param_accepts_datetime_and_converts_to_timestamp() -> None:
+    start = datetime.datetime(2020, 10, 1, tzinfo=datetime.timezone.utc)
+    param_config = endpoints_config["chart"].params_config["start"]
+
+    param_config.validate(start)
+
+    assert param_config.format(start) == 1601510400
+    with pytest.raises(InvalidParameterTypeError):
+        param_config.validate("2020-10-01")

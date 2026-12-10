@@ -13,12 +13,20 @@ class ChartParser(BaseParser):
     timestamp: Timestamp
     indicators: Indicators
 
-    def __init__(self, meta: ChartMetaDict, timestamp: list[int], indicators: IndicatorsDict) -> None:
+    def __init__(
+        self,
+        meta: ChartMetaDict,
+        indicators: IndicatorsDict,
+        timestamp: list[int] | None = None,
+    ) -> None:
         self.meta = ChartMeta(**meta)
-        self.timestamp = Timestamp(timestamp)
+        self.timestamp = Timestamp(timestamp or [])
         self.indicators = Indicators(indicators)
 
     def to_records(self) -> list[ChartDataRecord]:
+        if len(self.timestamp) == 0:
+            return []
+
         return [
             cast(
                 ChartDataRecord,
